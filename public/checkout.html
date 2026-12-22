@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Razorpay Test Checkout Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="page-title">
+        <header class="card-header">
+          <span class="badge">TEST MODE</span>
+          <h1 id="page-title">Razorpay Payment Demo</h1>
+          <p class="subtitle">
+            Creates an order on your backend, opens Razorpay Test Checkout, and verifies the payment signature server-side.
+          </p>
+        </header>
+
+        <form id="checkout-form" action="/api/payments/create-order" method="POST" novalidate aria-labelledby="page-title">
+          <div class="field">
+            <label for="amount">Amount in INR (₹) <span class="required" aria-hidden="true">*</span></label>
+            <input
+              id="amount"
+              name="amount"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              value="500"
+              required
+              aria-describedby="amount-help amount-error"
+              enterkeyhint="next"
+            >
+            <span id="amount-help" class="hint">Whole rupees between ₹1 and ₹10,00,000 (converted to paise on submit).</span>
+            <span id="amount-error" class="field-error" hidden></span>
+          </div>
+
+          <div class="field">
+            <label for="receipt">Receipt ID (optional)</label>
+            <input
+              id="receipt"
+              name="receipt"
+              type="text"
+              maxlength="40"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="receipt-help receipt-error"
+              enterkeyhint="next"
+            >
+            <span id="receipt-help" class="hint">Max 40 characters. Leave blank to auto-generate one.</span>
+            <span id="receipt-error" class="field-error" hidden></span>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>Customer prefill (optional)</legend>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" enterkeyhint="next">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="email-error"
+                enterkeyhint="next"
+              >
+              <span id="email-error" class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="contact">Phone number</label>
+              <input
+                id="contact"
+                name="contact"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="20"
+                enterkeyhint="done"
+              >
+            </div>
+          </fieldset>
+
+          <button id="pay-button" type="submit" class="btn-primary">
+            Pay ₹500
+          </button>
+        </form>
+
+        <section id="status-panel" class="status-panel" aria-live="polite" role="status" hidden>
+          <div class="status-header">
+            <h2 id="status-title" class="status-title">Payment Status</h2>
+            <span id="status-badge" class="status-pill">Idle</span>
+          </div>
+          <p id="status-message" class="status-message"></p>
+          <dl id="details-list" class="details-list" hidden></dl>
+          <button id="refresh-button" type="button" class="btn-secondary" hidden>
+            Refresh Order Status
+          </button>
+        </section>
+
+        <section class="log-section" aria-labelledby="log-title">
+          <div class="log-header">
+            <h2 id="log-title">Activity Log</h2>
+            <button id="clear-log-button" type="button" class="btn-link">Clear</button>
+          </div>
+          <ol id="activity-log" class="activity-log"></ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
